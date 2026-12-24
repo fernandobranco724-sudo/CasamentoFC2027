@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fernando Cahete &amp; Conceição Guilherme | Casamento em Ondjiva</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- HTML5-QRCode CDN para Leitura pela Câmara -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        champagne: '#F4EFE6',
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DEC081',
+                            dark: '#9E7B36'
+                        },
+                        charcoal: {
+                            DEFAULT: '#1F1F1F',
+                            soft: '#353535',
+                            muted: '#5C5C5C'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1F1F1F;
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(20, 20, 20, 0.58), rgba(20, 20, 20, 0.72)),
+                              url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg { background-attachment: scroll; }
+        }
+
+        .gold-line {
+            background: linear-gradient(90deg, transparent, #C5A059, transparent);
+        }
+
+        /* Animação Reveal com IntersectionObserver */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Área do Leitor QR */
+        #qr-reader video {
+            border-radius: 1rem;
+            width: 100% !important;
+        }
+
+        /* Estilo de Impressão para o Cartão de Convite Digital */
+        @media print {
+            body * { visibility: hidden; }
+            #qr-printable-card, #qr-printable-card * { visibility: visible; }
+            #qr-printable-card {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 380px;
+                box-shadow: none !important;
+                border: 2px solid #C5A059 !important;
+                background: #FAF8F5 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-charcoal pb-28 sm:pb-24">
+
+    <!-- BARRA GLOBAL DO ADMINISTRADOR (Aparece apenas quando autenticado) -->
+    <div id="admin-global-bar" class="hidden fixed top-0 left-0 right-0 z-[60] bg-charcoal text-ivory border-b border-gold/50 px-3 sm:px-6 py-2 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold text-charcoal font-bold uppercase tracking-wider text-[10px]">
+                    <i class="fa-solid fa-shield-halved mr-1"></i>Modo Admin
+                </span>
+                <span class="hidden sm:inline text-ivory/80">Acesso total desbloqueado</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <a href="#convites" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal transition-colors">Gerar Convite</a>
+                <a href="#portaria" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal transition-colors">Validar QR</a>
+                <button onclick="openAdminDashboard()" class="px-2.5 py-1 rounded-full bg-gold/25 border border-gold/50 hover:bg-gold hover:text-charcoal transition-colors">
+                    <i class="fa-solid fa-users-gear mr-1"></i>Painel de Gestão
+                </button>
+                <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-full bg-red-600/80 hover:bg-red-600 text-white transition-colors">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i>Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação Superior Fixa -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#inicio" id="nav-logo" class="font-display text-lg sm:text-xl tracking-[0.2em] text-white transition-colors">
+                F <span class="text-gold italic">&amp;</span> C
+            </a>
+
+            <!-- Links Desktop -->
+            <div id="nav-links" class="hidden xl:flex items-center space-x-5 text-[11px] uppercase tracking-[0.16em] font-medium text-white">
+                <a href="#calendario" class="hover:text-gold transition-colors">Calendário</a>
+                <a href="#mesas" class="hover:text-gold transition-colors">Mesas (120)</a>
+                <a href="#galeria" class="hover:text-gold transition-colors">Fotos</a>
+                <a href="#convites" class="hover:text-gold transition-colors">Convite QR</a>
+                <a href="#portaria" class="hover:text-gold transition-colors">Portaria</a>
+                <a href="#chat" class="hover:text-gold transition-colors">Chat</a>
+                <a href="pre-convite/" class="hover:text-gold transition-colors">Pré-Convite</a>
+                <a href="#presentes" class="hover:text-gold transition-colors">IBAN</a>
+                <a href="#rsvp" class="border border-gold text-gold hover:bg-gold hover:text-white px-4 py-2 rounded-full transition-all">RSVP</a>
+                <button onclick="handleAdminButtonClick()" id="nav-admin-btn" class="bg-white/10 hover:bg-gold hover:text-charcoal border border-white/25 px-3.5 py-2 rounded-full transition-all" title="Acesso do Administrador">
+                    <i class="fa-solid fa-lock mr-1"></i><span>Admin</span>
+                </button>
+            </div>
+
+            <!-- Botão Mobile -->
+            <div class="flex items-center space-x-2 xl:hidden">
+                <button onclick="handleAdminButtonClick()" class="text-white border border-gold/60 bg-charcoal/40 backdrop-blur-sm text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-lock mr-1"></i>Admin
+                </button>
+                <button id="mobile-menu-btn" class="text-white p-2 focus:outline-none" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 right-0 bg-ivory/98 backdrop-blur-md shadow-xl border-t border-gold/25 py-6 px-6 flex flex-col space-y-2.5 text-center text-xs uppercase tracking-[0.16em] text-charcoal max-h-[80vh] overflow-y-auto">
+            <a href="#calendario" class="mobile-link py-2 hover:text-gold">Calendário &amp; Actividades</a>
+            <a href="#mesas" class="mobile-link py-2 hover:text-gold">Mesas Bíblicas (120 Lugares)</a>
+            <a href="#galeria" class="mobile-link py-2 hover:text-gold">Galeria de Fotos</a>
+            <a href="#convites" class="mobile-link py-2 hover:text-gold">Convite Digital / QR</a>
+            <a href="#portaria" class="mobile-link py-2 hover:text-gold">Validação / Portaria</a>
+            <a href="#chat" class="mobile-link py-2 hover:text-gold">Chat dos Convidados</a>
+            <a href="pre-convite/" class="mobile-link py-2 hover:text-gold">Pré-Convite de Casamento</a>
+            <a href="#presentes" class="mobile-link py-2 hover:text-gold">Presentes &amp; IBAN</a>
+            <a href="#rsvp" class="mobile-link bg-gold text-white py-3 rounded-full font-semibold">Confirmar Presença (RSVP)</a>
+            <a href="https://wa.me/244923882345?text=Ol%C3%A1%20Fernando%20e%20Concei%C3%A7%C3%A3o!%20Gostaria%20de%20confirmar%20a%20minha%20presen%C3%A7a." target="_blank" rel="noopener noreferrer" class="mobile-link bg-[#25D366] text-white py-3 rounded-full font-semibold flex items-center justify-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-base"></i><span>Falar no WhatsApp</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION & CONTAGEM REGRESSIVA -->
+    <header id="inicio" class="hero-bg relative min-h-screen flex items-center justify-center text-center px-4 pt-28 pb-16">
+        <div class="max-w-5xl mx-auto z-10 text-white">
+            <p class="uppercase tracking-[0.35em] text-[11px] sm:text-xs text-gold-light font-medium mb-4">
+                Celebração do Nosso Amor — Ondjiva, Cunene, Angola
+            </p>
+            <div class="w-24 h-[1px] gold-line mx-auto mb-6"></div>
+
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-normal tracking-wide leading-tight mb-4">
+                FERNANDO CAHETE
+                <span class="block font-serif italic text-gold text-3xl sm:text-5xl my-1">&amp;</span>
+                CONCEIÇÃO GUILHERME
+            </h1>
+
+            <p class="font-serif italic text-lg sm:text-2xl text-gold-light mt-4 mb-2">
+                28, 29 &amp; 31 de Outubro de 2027
+            </p>
+            <p class="text-xs sm:text-sm text-ivory/85 font-light tracking-wide max-w-xl mx-auto mb-10">
+                "Assim já não são dois, mas uma só carne. Portanto, o que Deus ajuntou não o separe o homem." — Mateus 19:6
+            </p>
+
+            <!-- Contagem Regressiva -->
+            <div class="max-w-xl mx-auto mb-10">
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-ivory/75 mb-3">
+                    Contagem Regressiva • Casamento Religioso (31 Out 2027, 09h00 WAT)
+                </p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-5" id="countdown">
+                    <div class="bg-charcoal/60 backdrop-blur-md border border-gold/40 rounded-2xl p-3 sm:p-5">
+                        <span id="days" class="block font-display text-2xl sm:text-4xl text-gold-light font-semibold">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-ivory/80 mt-1 block">Dias</span>
+                    </div>
+                    <div class="bg-charcoal/60 backdrop-blur-md border border-gold/40 rounded-2xl p-3 sm:p-5">
+                        <span id="hours" class="block font-display text-2xl sm:text-4xl text-gold-light font-semibold">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-ivory/80 mt-1 block">Horas</span>
+                    </div>
+                    <div class="bg-charcoal/60 backdrop-blur-md border border-gold/40 rounded-2xl p-3 sm:p-5">
+                        <span id="minutes" class="block font-display text-2xl sm:text-4xl text-gold-light font-semibold">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-ivory/80 mt-1 block">Minutos</span>
+                    </div>
+                    <div class="bg-charcoal/60 backdrop-blur-md border border-gold/40 rounded-2xl p-3 sm:p-5">
+                        <span id="seconds" class="block font-display text-2xl sm:text-4xl text-gold-light font-semibold">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-ivory/80 mt-1 block">Segundos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões Rápidos -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-3xl mx-auto">
+                <a href="#calendario" class="bg-white/10 hover:bg-gold border border-white/25 hover:border-gold backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-regular fa-calendar mr-1.5"></i>Calendário
+                </a>
+                <a href="#mesas" class="bg-white/10 hover:bg-gold border border-white/25 hover:border-gold backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-solid fa-book-bible mr-1.5"></i>Mesas (120)
+                </a>
+                <a href="#galeria" class="bg-white/10 hover:bg-gold border border-white/25 hover:border-gold backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-regular fa-images mr-1.5"></i>Fotos
+                </a>
+                <a href="#chat" class="bg-white/10 hover:bg-gold border border-white/25 hover:border-gold backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-regular fa-comments mr-1.5"></i>Chat
+                </a>
+                <a href="pre-convite/" class="bg-white/10 hover:bg-gold border border-white/25 hover:border-gold backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-regular fa-envelope mr-1.5"></i>Pré-Convite
+                </a>
+                <a href="#rsvp" class="bg-gold hover:bg-gold-dark text-white text-[11px] uppercase tracking-wider font-semibold px-5 py-2.5 rounded-full shadow-lg transition-all">
+                    <i class="fa-regular fa-circle-check mr-1.5"></i>Confirmar Presença
+                </a>
+                <a href="https://wa.me/244923882345?text=Ol%C3%A1%20Fernando%20Cahete%20e%20Concei%C3%A7%C3%A3o%20Guilherme!%20Gostaria%20de%20confirmar%20a%20minha%20presen%C3%A7a." target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] uppercase tracking-wider font-semibold px-5 py-2.5 rounded-full shadow-lg transition-all">
+                    <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i>WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. CALENDÁRIO E PROGRAMA -->
+    <section id="calendario" class="py-20 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold font-semibold mb-3">Programa Oficial • Outubro de 2027</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Calendário &amp; Actividades</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-6"></div>
+                <p class="text-charcoal-muted max-w-2xl mx-auto text-sm sm:text-base font-light">
+                    Com a bênção de Deus e das nossas famílias, convidamo-lo a celebrar connosco cada etapa desta união em Ondjiva, Cunene.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+                <!-- 28 Outubro -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/25 shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="flex items-start justify-between mb-5">
+                        <div>
+                            <span class="inline-block bg-champagne text-gold-dark text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full mb-2">Quinta-feira • 28 de Outubro de 2027</span>
+                            <h3 class="font-display text-2xl text-charcoal">Casamento Tradicional</h3>
+                            <p class="font-serif italic text-gold-dark text-base">Pedido / Alembamento</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-champagne flex items-center justify-center text-gold text-xl shrink-0">
+                            <i class="fa-solid fa-hands-holding-circle"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-charcoal-soft border-t border-gold/15 pt-4 mb-6">
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Acolhimento das Famílias:</strong> Recepção dos familiares e anciãos.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Apresentação Oficial:</strong> Apresentação dos noivos e comitivas.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Tradição &amp; União:</strong> Troca de presentes e palavras de bênção.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Confraternização:</strong> Jantar familiar.</span></li>
+                    </ul>
+                    <button onclick="downloadICS('Casamento Tradicional - Fernando & Conceição', 'Pedido / Alembamento.', 'Ondjiva, Cunene, Angola', '20271028T140000', '20271028T200000')"
+                            class="w-full flex items-center justify-center space-x-2 border border-gold text-gold-dark hover:bg-gold hover:text-white text-xs uppercase tracking-widest py-2.5 rounded-full transition-colors">
+                        <i class="fa-regular fa-calendar-plus"></i><span>Adicionar ao Calendário</span>
+                    </button>
+                </div>
+
+                <!-- 29 Outubro -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/25 shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="flex items-start justify-between mb-5">
+                        <div>
+                            <span class="inline-block bg-champagne text-gold-dark text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full mb-2">Sexta-feira • 29 de Outubro de 2027</span>
+                            <h3 class="font-display text-2xl text-charcoal">Casamento Civil</h3>
+                            <p class="font-serif italic text-gold-dark text-base">Cartório dos Registos Civil e Notariado de Ondjiva</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-champagne flex items-center justify-center text-gold text-xl shrink-0">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-charcoal-soft border-t border-gold/15 pt-4 mb-6">
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Acto Oficial:</strong> Assinatura dos termos matrimoniais.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Certidão:</strong> Entrega oficial da certidão de casamento.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Registo Fotográfico:</strong> Sessão de fotos na entrada do Cartório.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Brinde:</strong> Brinde comemorativo com testemunhas e família.</span></li>
+                    </ul>
+                    <button onclick="downloadICS('Casamento Civil - Fernando & Conceição', 'Assinatura dos termos matrimoniais.', 'Cartório dos Registos Civil e Notariado de Ondjiva, Angola', '20271029T093000', '20271029T123000')"
+                            class="w-full flex items-center justify-center space-x-2 border border-gold text-gold-dark hover:bg-gold hover:text-white text-xs uppercase tracking-widest py-2.5 rounded-full transition-colors">
+                        <i class="fa-regular fa-calendar-plus"></i><span>Adicionar ao Calendário</span>
+                    </button>
+                </div>
+
+                <!-- 31 Outubro: Religioso -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-md hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="flex items-start justify-between mb-5">
+                        <div>
+                            <span class="inline-block bg-gold text-white text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full mb-2">Domingo • 31 de Outubro de 2027 • 09h00</span>
+                            <h3 class="font-display text-2xl text-charcoal">Casamento Religioso</h3>
+                            <p class="font-serif italic text-gold-dark text-base">Igreja Adventista do Sétimo Dia Central Ondjiva</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center text-gold text-xl shrink-0">
+                            <i class="fa-solid fa-church"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-charcoal-soft border-t border-gold/15 pt-4 mb-6">
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Cortejo:</strong> Entrada dos padrinhos (<strong>Filipe &amp; Agnela</strong>), damas de honra, anjinhos e noivos.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Celebração:</strong> Bênção matrimonial, sermão e louvor.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold text-[8px] mt-1.5"></i><span><strong>Alianças:</strong> Troca de votos, assinaturas e saída triunfal.</span></li>
+                    </ul>
+                    <button onclick="downloadICS('Casamento Religioso - Fernando & Conceição', 'Bênção matrimonial e louvor.', 'Igreja Adventista do Sétimo Dia Central Ondjiva, Angola', '20271031T090000', '20271031T120000')"
+                            class="w-full flex items-center justify-center space-x-2 bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-widest py-2.5 rounded-full transition-colors">
+                        <i class="fa-regular fa-calendar-plus"></i><span>Adicionar ao Calendário</span>
+                    </button>
+                </div>
+
+                <!-- 31 Outubro: Salão -->
+                <div class="bg-charcoal text-ivory rounded-3xl p-6 sm:p-8 border border-gold/50 shadow-xl reveal">
+                    <div class="flex items-start justify-between mb-5">
+                        <div>
+                            <span class="inline-block bg-gold text-white text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full mb-2">Domingo • 31 de Outubro de 2027 • 21h00</span>
+                            <h3 class="font-display text-2xl text-white">Recepção &amp; Festa no Salão</h3>
+                            <p class="font-serif italic text-gold-light text-base">Salão de Eventos, Ondjiva — Abertura às 21h00</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center text-gold-light text-xl shrink-0">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-ivory/85 border-t border-gold/20 pt-4 mb-6">
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold-light text-[8px] mt-1.5"></i><span><strong>21h00:</strong> Leitura do Convite Digital (QR Code) e acolhimento nas Mesas Bíblicas.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold-light text-[8px] mt-1.5"></i><span><strong>Entrada:</strong> Entrada dos noivos e discurso dos padrinhos.</span></li>
+                        <li class="flex items-start space-x-2.5"><i class="fa-solid fa-circle-dot text-gold-light text-[8px] mt-1.5"></i><span><strong>Gala:</strong> Corte do bolo, jantar, dança e animação.</span></li>
+                    </ul>
+                    <button onclick="downloadICS('Recepção e Festa - Fernando & Conceição', 'Abertura às 21h00, jantar de gala e animação.', 'Salão de Eventos, Ondjiva, Angola', '20271031T210000', '20271101T030000')"
+                            class="w-full flex items-center justify-center space-x-2 bg-gold hover:bg-gold-light text-charcoal font-semibold text-xs uppercase tracking-widest py-2.5 rounded-full transition-colors">
+                        <i class="fa-regular fa-calendar-plus"></i><span>Adicionar ao Calendário</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Padrinhos -->
+            <div class="bg-champagne border border-gold/40 rounded-3xl p-8 text-center max-w-3xl mx-auto shadow-sm reveal">
+                <span class="inline-flex w-12 h-12 rounded-full bg-white border border-gold/40 text-gold items-center justify-center mx-auto mb-4 text-xl">
+                    <i class="fa-solid fa-award"></i>
+                </span>
+                <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold mb-2">Nossos Padrinhos em Destaque</p>
+                <h3 class="font-display text-3xl sm:text-4xl text-charcoal mb-3">Filipe &amp; Agnela</h3>
+                <p class="text-charcoal-soft text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+                    Agradecemos de todo o coração ao nosso estimado casal de padrinhos pelo apoio constante, sabedoria e exemplo de união.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localizações Rápidas -->
+    <section id="localizacoes" class="py-14 px-4 bg-champagne border-y border-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-8 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold-dark font-semibold mb-2">Como Chegar</p>
+                <h2 class="font-display text-3xl text-charcoal">Localizações Principais em Ondjiva</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 flex items-center justify-between gap-4 shadow-sm">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Casamento Civil (29 Out)</p>
+                        <h3 class="font-display text-lg text-charcoal mt-1">Cartório dos Registos Civil e Notariado de Ondjiva</h3>
+                        <p class="text-xs text-charcoal-muted mt-1">Ondjiva, Província do Cunene</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Cartorio+dos+Registos+Civil+e+Notariado+de+Ondjiva+Angola" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-champagne hover:bg-gold hover:text-white text-gold-dark p-3.5 rounded-full transition-colors">
+                        <i class="fa-solid fa-diamond-turn-right text-lg"></i>
+                    </a>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 flex items-center justify-between gap-4 shadow-sm">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Casamento Religioso (31 Out • 09h00)</p>
+                        <h3 class="font-display text-lg text-charcoal mt-1">Igreja Adventista do Sétimo Dia Central Ondjiva</h3>
+                        <p class="text-xs text-charcoal-muted mt-1">Ondjiva, Província do Cunene</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Igreja+Adventista+do+Setimo+Dia+Central+Ondjiva+Angola" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-champagne hover:bg-gold hover:text-white text-gold-dark p-3.5 rounded-full transition-colors">
+                        <i class="fa-solid fa-diamond-turn-right text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MESAS BÍBLICAS: 120 CONVIDADOS (15 MESAS x 8 LUGARES) + MESAS DE HONRA -->
+    <section id="mesas" class="py-20 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold font-semibold mb-3">Organização do Salão (21h00)</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Mesas Bíblicas • 120 Convidados</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-6"></div>
+                <p class="text-charcoal-muted max-w-2xl mx-auto text-sm font-light mb-6">
+                    Estão organizados exactamente <strong>120 lugares</strong> para convidados em <strong>15 Mesas Bíblicas numeradas (8 lugares por mesa)</strong>. As mesas dos Padrinhos, Pais, Damas de Honra e Anjinhos estão reservadas à parte e não entram nesta contagem.
+                </p>
+
+                <!-- Indicador Visual de Lotação dos 120 Lugares -->
+                <div class="max-w-md mx-auto bg-white border border-gold/30 rounded-2xl p-4 shadow-sm mb-8">
+                    <div class="flex justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+                        <span class="text-charcoal">Lugares Atribuídos</span>
+                        <span id="capacity-counter" class="text-gold-dark">0 / 120</span>
+                    </div>
+                    <div class="w-full h-3 bg-champagne rounded-full overflow-hidden">
+                        <div id="capacity-bar" class="h-full bg-gold transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[11px] text-charcoal-muted mt-2">
+                        <i class="fa-solid fa-star text-gold mr-1"></i>Exclui Noivos, Padrinhos, Pais, Damas de Honra e Anjinhos
+                    </p>
+                </div>
+
+                <!-- Pesquisa -->
+                <div class="max-w-md mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
+                    <input type="text" id="table-search" placeholder="Pesquisar mesa (ex: Mesa 01, Génesis, Padrinhos)..."
+                           class="w-full pl-11 pr-4 py-3.5 rounded-full border border-gold/40 bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 text-sm shadow-sm">
+                </div>
+            </div>
+
+            <!-- Mesas de Honra (Separadas) -->
+            <div class="mb-10 reveal">
+                <h3 class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold mb-4 text-center">Mesas de Honra (Fora dos 120 Convidados)</h3>
+                <div id="honor-tables-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- 15 Mesas Numeradas para 120 Convidados -->
+            <div class="reveal">
+                <h3 class="text-xs uppercase tracking-[0.25em] text-charcoal-muted font-semibold mb-4 text-center">15 Mesas de Convidados (Mesa 01 a Mesa 15 • 8 Lugares Cada = 120)</h3>
+                <div id="tables-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CONVITES DIGITAIS OFICIAIS COM QR CODE (EXCLUSIVO DO ADMIN) -->
+    <section id="convites" class="py-20 sm:py-24 px-4 bg-champagne border-y border-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold-dark font-semibold mb-3">Acesso Antifalsificação</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Convites Digitais Oficiais</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-4"></div>
+                <p class="text-charcoal-muted max-w-2xl mx-auto text-sm font-light">
+                    Cada convite possui um <strong>código QR único e assinatura digital (FC27-...)</strong>. Para evitar falsificações, apenas o Administrador da página pode emitir novos convites.
+                </p>
+            </div>
+
+            <!-- Bloqueio para Convidados Comuns -->
+            <div id="invite-locked-view" class="bg-white rounded-3xl p-8 sm:p-12 border border-gold/30 shadow-sm text-center max-w-2xl mx-auto reveal">
+                <div class="w-16 h-16 rounded-full bg-champagne border border-gold/40 text-gold flex items-center justify-center mx-auto mb-5 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-display text-2xl text-charcoal mb-2">Emissão Exclusiva do Administrador</h3>
+                <p class="text-sm text-charcoal-muted mb-6 leading-relaxed">
+                    Para garantir a segurança e evitar convites duplicados ou falsificados no salão, a criação de convites digitais com QR Code é reservada à administração dos noivos.
+                </p>
+                <button onclick="openLoginModal()" class="bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-widest font-semibold px-7 py-3.5 rounded-full transition-colors">
+                    <i class="fa-solid fa-lock-open mr-2"></i>Entrar como Administrador
+                </button>
+            </div>
+
+            <!-- Gerador Visível Apenas para o Administrador -->
+            <div id="invite-admin-view" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Formulário de Emissão -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/35 shadow-md">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-dark font-bold">Exclusivo Admin</span>
+                            <h3 class="font-display text-2xl text-charcoal">Emitir Novo Convite</h3>
+                        </div>
+                        <span class="text-xs bg-champagne text-gold-dark font-semibold px-3 py-1 rounded-full" id="issued-count-badge">0 Emitidos</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="qr-guest-name" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Nome do Convidado *</label>
+                            <input type="text" id="qr-guest-name" placeholder="Ex: Maria &amp; Paulo"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold text-sm">
+                        </div>
+                        <div>
+                            <label for="qr-guest-phone" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Telefone / WhatsApp (Opcional)</label>
+                            <input type="tel" id="qr-guest-phone" placeholder="+244 9XX XXX XXX"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold text-sm">
+                        </div>
+                        <div>
+                            <label for="qr-table-select" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Mesa Atribuída *</label>
+                            <select id="qr-table-select" class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold text-sm"></select>
+                        </div>
+                        <button onclick="issueOfficialInvite()" class="w-full bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-widest font-semibold py-3.5 rounded-full shadow-lg transition-all">
+                            <i class="fa-solid fa-qrcode mr-1.5"></i>Gerar Convite Oficial com QR Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cartão de Convite Digital Elegante (Imprimível) -->
+                <div>
+                    <div id="qr-printable-card" class="relative bg-ivory border-2 border-gold rounded-3xl p-6 sm:p-8 text-center shadow-xl overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></div>
+                        <p class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-bold mt-2">Convite Digital Oficial • Salão 21h00</p>
+                        <h4 class="font-display text-2xl sm:text-3xl text-charcoal mt-2">Fernando &amp; Conceição</h4>
+                        <p class="font-serif italic text-sm text-charcoal-muted">28, 29 &amp; 31 de Outubro de 2027 • Ondjiva</p>
+                        <div class="w-16 h-[1px] bg-gold mx-auto my-4"></div>
+
+                        <p class="text-[10px] uppercase tracking-widest text-charcoal-muted">Convidado(a)</p>
+                        <p id="card-guest-label" class="font-serif italic text-2xl text-gold-dark font-semibold mb-1">—</p>
+                        <p id="card-table-label" class="inline-block bg-champagne border border-gold/30 text-charcoal text-xs font-semibold uppercase tracking-wider px-4 py-1 rounded-full mb-4">Mesa: —</p>
+
+                        <div id="guest-qrcode" class="flex justify-center p-3 bg-white rounded-2xl border border-gold/30 mx-auto w-fit mb-4 shadow-sm"></div>
+
+                        <p class="text-[10px] uppercase tracking-widest text-charcoal-muted">Código Único de Verificação</p>
+                        <p id="card-token-label" class="font-mono text-sm font-bold text-charcoal tracking-wider mb-2">FC27-0000</p>
+                        <p class="text-[10px] text-charcoal-muted italic">Apresente este QR Code na entrada do salão.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                        <button onclick="window.print()" class="border border-gold bg-white text-gold-dark hover:bg-gold hover:text-white text-xs uppercase tracking-widest font-semibold py-3 rounded-full transition-colors">
+                            <i class="fa-solid fa-print mr-1.5"></i>Imprimir / PDF
+                        </button>
+                        <a id="share-invite-wa" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs uppercase tracking-widest font-semibold py-3 rounded-full flex items-center justify-center space-x-2 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base"></i><span>Enviar WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PORTARIA & LEITOR DE QR CODE (CHECK-IN NO SALÃO) -->
+    <section id="portaria" class="py-20 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold font-semibold mb-3">Controlo de Entrada • Salão 21h00</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Validador / Leitor de QR Code</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-4"></div>
+                <p class="text-charcoal-muted max-w-xl mx-auto text-sm font-light">
+                    Assim que o QR Code do convite digital for lido, o sistema verifica a autenticidade e regista automaticamente o convidado como <strong>No Salão</strong>.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-md reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <!-- Câmara Scanner -->
+                    <div class="text-center">
+                        <div id="qr-reader" class="w-full min-h-[220px] bg-champagne rounded-2xl border border-gold/25 flex items-center justify-center overflow-hidden mb-4">
+                            <p class="text-xs text-charcoal-muted p-4"><i class="fa-solid fa-camera text-gold text-2xl block mb-2"></i>Câmara desactivada. Clique abaixo para ler um QR Code.</p>
+                        </div>
+                        <div class="flex gap-2 justify-center">
+                            <button onclick="startQrScanner()" id="btn-start-scan" class="bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-wider font-semibold px-5 py-2.5 rounded-full transition-colors">
+                                <i class="fa-solid fa-camera mr-1.5"></i>Iniciar Câmara
+                            </button>
+                            <button onclick="stopQrScanner()" id="btn-stop-scan" class="hidden bg-red-600 hover:bg-red-700 text-white text-xs uppercase tracking-wider font-semibold px-5 py-2.5 rounded-full transition-colors">
+                                <i class="fa-solid fa-stop mr-1.5"></i>Parar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Validação Manual -->
+                    <div>
+                        <h3 class="font-display text-xl text-charcoal mb-3">Validação por Código</h3>
+                        <p class="text-xs text-charcoal-muted mb-3">Se a câmara não estiver disponível, digite o código único do convite (ex.: <span class="font-mono font-semibold">FC27-AB12</span>).</p>
+                        <div class="flex gap-2 mb-4">
+                            <input type="text" id="manual-qr-code" placeholder="Ex: FC27-..." class="flex-1 px-4 py-3 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold text-sm font-mono uppercase">
+                            <button onclick="validateManualCode()" class="bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-wider font-semibold px-5 rounded-xl transition-colors">
+                                Validar
+                            </button>
+                        </div>
+
+                        <!-- Resultado da Leitura -->
+                        <div id="checkin-result" class="hidden rounded-2xl p-4 border text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GALERIA DE FOTOS DOS CONVIDADOS -->
+    <section id="galeria" class="py-20 sm:py-24 px-4 bg-champagne border-y border-gold/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold-dark font-semibold mb-3">Recordações Partilhadas</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Galeria de Fotos dos Convidados</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-6"></div>
+                <p class="text-charcoal-muted max-w-xl mx-auto text-sm font-light mb-6">
+                    Partilhe fotografias especiais do casamento ou dos noivos directamente do seu telemóvel.
+                </p>
+
+                <!-- Formulário de Upload com Nome e Legenda -->
+                <div class="max-w-2xl mx-auto bg-white rounded-3xl p-4 sm:p-5 border border-gold/25 shadow-sm flex flex-col sm:flex-row gap-3 items-center">
+                    <input type="text" id="photo-author" placeholder="O seu nome" class="w-full sm:w-1/3 px-4 py-2.5 rounded-full border border-gold/30 bg-ivory text-xs focus:outline-none focus:border-gold">
+                    <input type="text" id="photo-caption" placeholder="Legenda da foto..." class="w-full sm:flex-1 px-4 py-2.5 rounded-full border border-gold/30 bg-ivory text-xs focus:outline-none focus:border-gold">
+                    <label for="photo-upload-input" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-wider font-semibold px-6 py-2.5 rounded-full shadow cursor-pointer transition-colors shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Enviar Foto</span>
+                    </label>
+                    <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 reveal"></div>
+        </div>
+    </section>
+
+    <!-- 7. CHAT DE INTERAÇÃO DOS CONVIDADOS -->
+    <section id="chat" class="py-20 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold font-semibold mb-3">Mural Interactivo</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Chat dos Convidados</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-4"></div>
+                <p class="text-charcoal-muted max-w-xl mx-auto text-sm font-light">
+                    Deixe felicitações, bênçãos, combine boleias ou converse com outros convidados de Fernando &amp; Conceição.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gold/30 shadow-lg overflow-hidden reveal">
+                <!-- Cabeçalho do Chat -->
+                <div class="bg-charcoal text-white px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold-light">
+                            <i class="fa-regular fa-comments text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg">Conversa do Casamento</h3>
+                            <p class="text-[11px] text-gold-light"><span id="chat-count">0</span> mensagens publicadas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Mensagens -->
+                <div id="chat-messages" class="p-4 sm:p-6 space-y-3 max-h-[380px] overflow-y-auto bg-ivory/70"></div>
+
+                <!-- Envio de Mensagem -->
+                <form id="chat-form" class="p-4 bg-white border-t border-gold/20 flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="chat-sender" required placeholder="O seu nome" class="sm:w-44 px-4 py-2.5 rounded-full border border-gold/30 bg-ivory text-xs focus:outline-none focus:border-gold">
+                    <select id="chat-emoji" class="sm:w-20 px-3 py-2.5 rounded-full border border-gold/30 bg-ivory text-sm focus:outline-none">
+                        <option value="🎉">🎉</option>
+                        <option value="💍">💍</option>
+                        <option value="❤️">❤️</option>
+                        <option value="🙏">🙏</option>
+                        <option value="🥂">🥂</option>
+                        <option value="👏">👏</option>
+                    </select>
+                    <input type="text" id="chat-text" required placeholder="Escreva a sua mensagem..." class="flex-1 px-4 py-2.5 rounded-full border border-gold/30 bg-ivory text-xs focus:outline-none focus:border-gold">
+                    <button type="submit" class="bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-wider font-semibold px-6 py-2.5 rounded-full transition-colors shrink-0">
+                        <i class="fa-solid fa-paper-plane mr-1"></i>Enviar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PRESENTES & IBAN -->
+    <section id="presentes" class="py-20 sm:py-24 px-4 bg-champagne border-t border-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold-dark font-semibold mb-3">A Vossa Generosidade</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-charcoal mb-4">Presentes &amp; IBAN</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-6"></div>
+                <p class="text-charcoal-muted max-w-2xl mx-auto text-sm font-light">
+                    A vossa presença e as vossas orações são o nosso maior presente. Caso desejem abençoar o nosso lar com uma contribuição:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <div class="bg-white rounded-3xl p-8 border border-gold/30 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold-dark font-semibold">Transferência Bancária (BFA)</span>
+                                <h3 class="font-display text-2xl text-charcoal mt-1">IBAN de Fernando Cahete</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-champagne flex items-center justify-center text-gold text-xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-charcoal-soft mb-3"><strong>Titular:</strong> Fernando Tchivinga Branco Cahete</p>
+                        <div class="bg-ivory p-4 rounded-xl border border-gold/25 mb-6">
+                            <span class="text-[10px] uppercase tracking-wider text-charcoal-muted block mb-1">IBAN (Angola - BFA)</span>
+                            <code class="text-xs sm:text-sm font-mono font-bold text-charcoal break-all block">AO06 0006 0000 0048 4322 3014 1</code>
+                            <span class="text-[10px] font-mono text-charcoal-muted block mt-1">Sem espaços: 000600000048432230141</span>
+                        </div>
+                    </div>
+                    <button onclick="copyText('000600000048432230141', 'IBAN copiado com sucesso!')"
+                            class="w-full bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-widest font-semibold py-3.5 rounded-full transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa-regular fa-copy"></i><span>Copiar IBAN</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-gold/30 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold-dark font-semibold">Transferência Imediata</span>
+                                <h3 class="font-display text-2xl text-charcoal mt-1">KWiK / Multicaixa Express</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-champagne flex items-center justify-center text-gold text-xl">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-charcoal-soft mb-3"><strong>Titular / Contacto:</strong> Fernando Cahete</p>
+                        <div class="bg-ivory p-4 rounded-xl border border-gold/25 mb-6">
+                            <span class="text-[10px] uppercase tracking-wider text-charcoal-muted block mb-1">Telemóvel / WhatsApp</span>
+                            <code class="text-sm font-mono font-bold text-charcoal">+244 923 882 345</code>
+                        </div>
+                    </div>
+                    <button onclick="copyText('923882345', 'Número KWiK copiado com sucesso!')"
+                            class="w-full bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-widest font-semibold py-3.5 rounded-full transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa-regular fa-copy"></i><span>Copiar Número KWiK</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONFIRMAÇÃO DE PRESENÇA (RSVP) -->
+    <section id="rsvp" class="py-20 sm:py-24 px-4 bg-charcoal text-ivory">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="uppercase tracking-[0.3em] text-xs text-gold-light font-semibold mb-3">Registo de Convidados</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-white mb-4">Confirmação de Presença (RSVP)</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto mb-6"></div>
+            </div>
+
+            <div class="bg-ivory text-charcoal rounded-3xl p-6 sm:p-10 shadow-2xl border border-gold/40 reveal">
+                <form id="rsvp-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="rsvp-name" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Nome Completo *</label>
+                            <input type="text" id="rsvp-name" required placeholder="Ex: António da Costa"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-white focus:outline-none focus:border-gold text-sm">
+                        </div>
+                        <div>
+                            <label for="rsvp-phone" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Telefone / WhatsApp *</label>
+                            <input type="tel" id="rsvp-phone" required placeholder="+244 9XX XXX XXX"
+                                   class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-white focus:outline-none focus:border-gold text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-2.5">Eventos em que estará presente: *</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                            <label class="flex items-center space-x-2.5 p-3 rounded-xl border border-gold/25 bg-white cursor-pointer">
+                                <input type="checkbox" name="events" value="Tradicional (28/10)" checked class="accent-gold w-4 h-4">
+                                <span>Tradicional (28/10)</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 p-3 rounded-xl border border-gold/25 bg-white cursor-pointer">
+                                <input type="checkbox" name="events" value="Civil (29/10)" checked class="accent-gold w-4 h-4">
+                                <span>Civil (29/10)</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 p-3 rounded-xl border border-gold/25 bg-white cursor-pointer">
+                                <input type="checkbox" name="events" value="Religioso (31/10)" checked class="accent-gold w-4 h-4">
+                                <span>Religioso (31/10 • 09h)</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 p-3 rounded-xl border border-gold/25 bg-white cursor-pointer">
+                                <input type="checkbox" name="events" value="Salão (31/10 - 21h00)" checked class="accent-gold w-4 h-4">
+                                <span>Salão (31/10 • 21h00)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-count" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Total de Pessoas</label>
+                        <select id="rsvp-count" class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-white focus:outline-none focus:border-gold text-sm">
+                            <option value="1">1 Pessoa</option>
+                            <option value="2">2 Pessoas</option>
+                            <option value="3">3 Pessoas</option>
+                            <option value="4">4 Pessoas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-message" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">Mensagem aos Noivos (Opcional)</label>
+                        <textarea id="rsvp-message" rows="3" placeholder="Deixe uma palavra de bênção para Fernando & Conceição..."
+                                  class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-white focus:outline-none focus:border-gold text-sm resize-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-widest font-semibold py-4 rounded-full shadow-lg transition-all">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i>Confirmar Presença
+                        </button>
+                        <a href="https://wa.me/244923882345?text=Ol%C3%A1%20Fernando%20e%20Concei%C3%A7%C3%A3o!%20Gostaria%20de%20confirmar%20a%20minha%20presen%C3%A7a." target="_blank" rel="noopener noreferrer"
+                           class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs uppercase tracking-widest font-semibold py-4 rounded-full shadow-lg transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i><span>Enviar pelo WhatsApp</span>
+                        </a>
+                    </div>
+                </form>
+
+                <div id="rsvp-success" class="hidden text-center py-6">
+                    <i class="fa-solid fa-circle-check text-5xl text-gold mb-3"></i>
+                    <h3 class="font-display text-3xl text-charcoal mb-2">Presença Confirmada!</h3>
+                    <p class="text-sm text-charcoal-muted mb-6">A sua confirmação foi registada com sucesso.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a id="success-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-full flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i><span>Enviar para WhatsApp</span>
+                        </a>
+                        <button onclick="resetRsvpForm()" class="border border-gold text-gold-dark hover:bg-gold hover:text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full">Nova Confirmação</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button onclick="handleAdminButtonClick()" class="text-xs uppercase tracking-[0.2em] text-gold-light/80 hover:text-gold-light underline underline-offset-4">
+                    <i class="fa-solid fa-lock text-[10px] mr-1"></i>Área do Administrador (Convites, Mesas, Presenças &amp; Moderação)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-black text-ivory/75 py-12 px-4 text-center border-t border-gold/20">
+        <p class="font-display text-2xl sm:text-3xl text-white mb-1">Fernando Cahete <span class="text-gold italic">&amp;</span> Conceição Guilherme</p>
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-light mb-4">Ondjiva, Cunene, Angola</p>
+        <p class="text-xs text-ivory/50">28, 29 &amp; 31 de Outubro de 2027 • WhatsApp: +244 923 882 345</p>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/244923882345?text=Ol%C3%A1%20Fernando%20e%20Concei%C3%A7%C3%A3o!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp dos Noivos"
+       class="fixed bottom-20 right-4 sm:right-6 z-40 w-13 h-13 p-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Leitor de Música Flutuante -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-md text-white border-t border-gold/40 px-4 py-2.5 shadow-2xl">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-3 min-w-0">
+                <button id="music-play-btn" onclick="toggleMusic()" class="w-9 h-9 rounded-full bg-gold hover:bg-gold-light text-charcoal flex items-center justify-center shrink-0 transition-colors" aria-label="Tocar ou Pausar Música">
+                    <i id="music-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+                <div class="min-w-0">
+                    <p id="music-title" class="text-xs font-semibold truncate text-gold-light">Melodia Romântica (Piano Ambiente)</p>
+                    <p class="text-[10px] text-ivory/60 truncate">Música do Casamento • F &amp; C</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 shrink-0">
+                <select id="track-selector" onchange="changeTrack()" class="hidden sm:block bg-white/10 text-ivory text-[11px] rounded-full px-3 py-1.5 border border-gold/30 focus:outline-none">
+                    <option value="piano" class="text-charcoal">Piano Romântico</option>
+                    <option value="marcha" class="text-charcoal">Acordes Nupciais</option>
+                </select>
+                <label for="audio-upload-input" class="cursor-pointer bg-white/10 hover:bg-gold hover:text-charcoal text-ivory text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full border border-gold/30 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-music"></i><span class="hidden sm:inline">Carregar MP3</span>
+                </label>
+                <input type="file" id="audio-upload-input" accept="audio/*" class="hidden">
+            </div>
+        </div>
+        <audio id="custom-audio-element" loop></audio>
+    </div>
+
+    <!-- MODAL: LOGIN DO ADMINISTRADOR -->
+    <div id="login-modal" class="fixed inset-0 z-[110] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-ivory text-charcoal w-full max-w-md rounded-3xl shadow-2xl border border-gold/40 p-6 sm:p-8 relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-5 text-charcoal-muted hover:text-gold text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-full bg-champagne border border-gold/40 text-gold flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="font-display text-2xl text-charcoal">Acesso do Administrador</h3>
+                <p class="text-xs text-charcoal-muted mt-1">Desbloqueie a gestão de convites, mesas, QR Codes e moderação.</p>
+            </div>
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Senha de Administrador</label>
+                    <input type="password" id="admin-password-input" required placeholder="Digite a senha..." class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-white focus:outline-none focus:border-gold text-sm">
+                </div>
+                
+                <button type="submit" class="w-full bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-widest font-semibold py-3.5 rounded-full transition-colors">
+                    Entrar no Modo Administrador
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PAINEL COMPLETO DO ADMINISTRADOR -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-[105] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-ivory text-charcoal w-full max-w-5xl max-h-[90vh] rounded-3xl shadow-2xl border border-gold/40 flex flex-col overflow-hidden">
+            <div class="bg-charcoal text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="font-display text-xl">Painel de Gestão — Administrador</h3>
+                    <p class="text-[11px] text-gold-light uppercase tracking-widest">Fernando Cahete &amp; Conceição Guilherme</p>
+                </div>
+                <button onclick="closeAdminDashboard()" class="text-white/80 hover:text-gold text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Estatísticas Rápidas -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-champagne border-b border-gold/20 text-center">
+                <div class="bg-white rounded-xl p-2.5 border border-gold/15"><span id="stat-invites" class="block font-display text-xl font-bold text-charcoal">0</span><span class="text-[10px] uppercase tracking-wider text-charcoal-muted">Convites QR</span></div>
+                <div class="bg-white rounded-xl p-2.5 border border-gold/15"><span id="stat-checkedin" class="block font-display text-xl font-bold text-green-700">0</span><span class="text-[10px] uppercase tracking-wider text-charcoal-muted">No Salão</span></div>
+                <div class="bg-white rounded-xl p-2.5 border border-gold/15"><span id="stat-rsvps" class="block font-display text-xl font-bold text-gold-dark">0</span><span class="text-[10px] uppercase tracking-wider text-charcoal-muted">Confirmados RSVP</span></div>
+                <div class="bg-white rounded-xl p-2.5 border border-gold/15"><span id="stat-capacity" class="block font-display text-xl font-bold text-charcoal">0/120</span><span class="text-[10px] uppercase tracking-wider text-charcoal-muted">Lugares</span></div>
+            </div>
+
+            <!-- Abas -->
+            <div class="flex flex-wrap gap-2 px-4 pt-3 border-b border-gold/20 bg-white">
+                <button onclick="switchAdminTab('invites')" id="tab-btn-invites" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border-b-2 border-gold text-gold-dark">Convites &amp; Check-in</button>
+                <button onclick="switchAdminTab('rsvp')" id="tab-btn-rsvp" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border-b-2 border-transparent text-charcoal-muted">Lista RSVP</button>
+                <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border-b-2 border-transparent text-charcoal-muted">Configurações</button>
+            </div>
+
+            <!-- Conteúdo das Abas -->
+            <div class="overflow-y-auto p-4 sm:p-6 flex-1">
+                <!-- Aba Convites -->
+                <div id="admin-tab-invites">
+                    <div class="flex flex-wrap gap-2 mb-4 justify-between items-center">
+                        <div class="flex gap-2">
+                            <button onclick="setInviteFilter('all')" class="text-[11px] px-3 py-1 rounded-full border border-gold/40 bg-white hover:bg-champagne">Todos</button>
+                            <button onclick="setInviteFilter('in')" class="text-[11px] px-3 py-1 rounded-full border border-green-300 bg-green-50 text-green-800">No Salão</button>
+                            <button onclick="setInviteFilter('pending')" class="text-[11px] px-3 py-1 rounded-full border border-amber-300 bg-amber-50 text-amber-800">Pendentes</button>
+                        </div>
+                        <button onclick="exportDataJSON()" class="text-[11px] px-3 py-1.5 rounded-full bg-charcoal text-white hover:bg-gold">
+                            <i class="fa-solid fa-download mr-1"></i>Exportar Dados (JSON)
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-gold/30 uppercase tracking-wider text-charcoal">
+                                    <th class="py-2 px-2">Código</th>
+                                    <th class="py-2 px-2">Convidado</th>
+                                    <th class="py-2 px-2">Mesa</th>
+                                    <th class="py-2 px-2">Estado</th>
+                                    <th class="py-2 px-2 text-right">Acções</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-invites-body" class="divide-y divide-gold/15"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Aba RSVP -->
+                <div id="admin-tab-rsvp" class="hidden overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-gold/30 uppercase tracking-wider text-charcoal">
+                                <th class="py-2 px-2">Nome</th>
+                                <th class="py-2 px-2">Telefone</th>
+                                <th class="py-2 px-2 text-center">Pessoas</th>
+                                <th class="py-2 px-2">Eventos</th>
+                                <th class="py-2 px-2">Mensagem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-rsvp-body" class="divide-y divide-gold/15"></tbody>
+                    </table>
+                </div>
+
+                <!-- Aba Configurações -->
+                <div id="admin-tab-settings" class="hidden max-w-md space-y-4">
+                    <h4 class="font-display text-lg text-charcoal">Alterar Senha de Administrador</h4>
+                    <input type="password" id="new-admin-password" placeholder="Nova senha (mín. 4 caracteres)" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-white text-sm">
+                    <button onclick="changeAdminPassword()" class="bg-gold hover:bg-gold-dark text-white text-xs uppercase tracking-wider font-semibold px-6 py-2.5 rounded-full">Guardar Nova Senha</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox da Galeria -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[120] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white/80 hover:text-gold text-3xl" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+        <div class="max-w-4xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-w-full max-h-[80vh] rounded-xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-ivory font-serif italic text-lg mt-3"></p>
+        </div>
+    </div>
+
+    <!-- Notificação Toast -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 -translate-y-10 opacity-0 pointer-events-none transition-all duration-300 z-[130] bg-charcoal text-white px-6 py-3 rounded-full shadow-xl border border-gold/50 text-xs sm:text-sm flex items-center space-x-2">
+        <i class="fa-solid fa-check text-gold-light"></i>
+        <span id="toast-msg">Acção concluída!</span>
+    </div>
+
+    <!-- JAVASCRIPT COMPLETO -->
+    <script>
+        // ============================================================
+        // 1. DADOS E PERSISTÊNCIA EM LOCALSTORAGE
+        // ============================================================
+        const KEYS = {
+            adminPass: 'fc2027_admin_pass',
+            isAdmin: 'fc2027_is_admin',
+            invites: 'fc2027_invites',
+            rsvps: 'fc2027_rsvps',
+            photos: 'fc2027_photos',
+            chat: 'fc2027_chat'
+        };
+
+        // Mesas de Honra (Fora da contagem dos 120 convidados)
+        const honorTables = [
+            { id: 'H1', name: 'Cantares', label: 'Mesa dos Noivos', icon: 'fa-heart' },
+            { id: 'H2', name: '1 Coríntios 13', label: 'Padrinhos (Filipe & Agnela)', icon: 'fa-award' },
+            { id: 'H3', name: 'Provérbios', label: 'Mesa dos Pais', icon: 'fa-people-roof' },
+            { id: 'H4', name: 'Ester & Anjos', label: 'Damas de Honra & Anjinhos', icon: 'fa-crown' }
+        ];
+
+        // 15 Mesas Bíblicas x 8 lugares = EXATAMENTE 120 Convidados
+        const guestTables = [
+            { id: 'M01', num: 'Mesa 01', name: 'Génesis', capacity: 8 },
+            { id: 'M02', num: 'Mesa 02', name: 'Êxodo', capacity: 8 },
+            { id: 'M03', num: 'Mesa 03', name: 'Salmos', capacity: 8 },
+            { id: 'M04', num: 'Mesa 04', name: 'Cantares de Salomão', capacity: 8 },
+            { id: 'M05', num: 'Mesa 05', name: 'Isaías', capacity: 8 },
+            { id: 'M06', num: 'Mesa 06', name: 'Mateus', capacity: 8 },
+            { id: 'M07', num: 'Mesa 07', name: 'Marcos', capacity: 8 },
+            { id: 'M08', num: 'Mesa 08', name: 'Lucas', capacity: 8 },
+            { id: 'M09', num: 'Mesa 09', name: 'João', capacity: 8 },
+            { id: 'M10', num: 'Mesa 10', name: 'Romanos', capacity: 8 },
+            { id: 'M11', num: 'Mesa 11', name: 'Gálatas', capacity: 8 },
+            { id: 'M12', num: 'Mesa 12', name: 'Efésios', capacity: 8 },
+            { id: 'M13', num: 'Mesa 13', name: 'Filipenses', capacity: 8 },
+            { id: 'M14', num: 'Mesa 14', name: 'Colossenses', capacity: 8 },
+            { id: 'M15', num: 'Mesa 15', name: 'Apocalipse', capacity: 8 }
+        ];
+
+        const defaultPhotos = [
+            { id: 'p1', src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80', caption: 'O Nosso Amor', author: 'Noivos', uploaded: false },
+            { id: 'p2', src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80', caption: 'Alianças & Promessas', author: 'Noivos', uploaded: false },
+            { id: 'p3', src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80', caption: 'De Mãos Dadas', author: 'Noivos', uploaded: false }
+        ];
+
+        const defaultChat = [
+            { id: 'c1', sender: 'Filipe & Agnela (Padrinhos)', emoji: '🥂', text: 'Mal podemos esperar por celebrar este dia abençoado convosco em Ondjiva!', time: 'Bem-vindos' }
+        ];
+
+        function loadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        function saveJSON(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {
+                showToast("Aviso: armazenamento local cheio.");
+            }
+        }
+
+        let invites = loadJSON(KEYS.invites, []);
+        let rsvps = loadJSON(KEYS.rsvps, []);
+        let galleryPhotos = loadJSON(KEYS.photos, defaultPhotos);
+        let chatMessages = loadJSON(KEYS.chat, defaultChat);
+        let inviteFilter = 'all';
+
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(KEYS.isAdmin) === 'true';
+        }
+        function getAdminPass() {
+            return localStorage.getItem(KEYS.adminPass) || 'FC2027';
+        }
+
+        // ============================================================
+        // 2. UTILITÁRIOS (ESCAPE, TOAST, COPIAR, LIGHTBOX, ICS)
+        // ============================================================
+        function esc(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+        }
+
+        let toastTimer;
+        window.showToast = function(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            el.classList.remove('-translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('-translate-y-10', 'opacity-0'), 3200);
+        };
+
+        window.copyText = function(text, msg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+            } else {
+                fallbackCopy(text, msg);
+            }
+        };
+        function fallbackCopy(text, msg) {
+            const t = document.createElement('textarea');
+            t.value = text;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+            showToast(msg);
+        }
+
+        window.openLightbox = function(src, cap) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').innerText = cap;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        };
+        window.closeLightbox = function() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        };
+
+        window.downloadICS = function(title, desc, location, start, end) {
+            const ics = [
+                "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fernando e Conceicao//Casamento//PT",
+                "BEGIN:VEVENT",
+                `DTSTART:${start}`, `DTEND:${end}`,
+                `SUMMARY:${title}`, `DESCRIPTION:${desc}`, `LOCATION:${location}`,
+                "END:VEVENT", "END:VCALENDAR"
+            ].join("\r\n");
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `${title.replace(/[^a-zA-Z0-9]/g, '_')}.ics`;
+            a.click();
+            showToast("Evento adicionado ao ficheiro de calendário!");
+        };
+
+        // ============================================================
+        // 3. SISTEMA DE ADMINISTRADOR
+        // ============================================================
+        window.handleAdminButtonClick = function() {
+            if (isAdminLoggedIn()) openAdminDashboard();
+            else openLoginModal();
+        };
+        window.openLoginModal = function() { document.getElementById('login-modal').classList.remove('hidden'); };
+        window.closeLoginModal = function() { document.getElementById('login-modal').classList.add('hidden'); };
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('admin-password-input').value.trim();
+            if (val === getAdminPass()) {
+                sessionStorage.setItem(KEYS.isAdmin, 'true');
+                document.getElementById('admin-password-input').value = '';
+                closeLoginModal();
+                applyAdminUI();
+                showToast("Bem-vindo, Administrador! Acesso total desbloqueado.");
+            } else {
+                showToast("Senha incorrecta. Tente novamente.");
+            }
+        });
+
+        window.logoutAdmin = function() {
+            sessionStorage.removeItem(KEYS.isAdmin);
+            closeAdminDashboard();
+            applyAdminUI();
+            showToast("Sessão de Administrador terminada.");
+        };
+
+        function applyAdminUI() {
+            const admin = isAdminLoggedIn();
+            document.getElementById('admin-global-bar').classList.toggle('hidden', !admin);
+            document.getElementById('navbar').style.top = admin ? '40px' : '0px';
+            document.getElementById('invite-locked-view').classList.toggle('hidden', admin);
+            document.getElementById('invite-admin-view').classList.toggle('hidden', !admin);
+
+            const navAdminBtn = document.getElementById('nav-admin-btn');
+            if (navAdminBtn) {
+                navAdminBtn.innerHTML = admin
+                    ? `<i class="fa-solid fa-shield-halved mr-1 text-gold-light"></i><span>Painel</span>`
+                    : `<i class="fa-solid fa-lock mr-1"></i><span>Admin</span>`;
+            }
+
+            renderGallery();
+            renderChat();
+            updateAdminStats();
+        }
+
+        window.openAdminDashboard = function() {
+            if (!isAdminLoggedIn()) return openLoginModal();
+            updateAdminStats();
+            renderAdminInvitesTable();
+            renderAdminRsvpTable();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        };
+        window.closeAdminDashboard = function() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        };
+        window.switchAdminTab = function(tab) {
+            ['invites', 'rsvp', 'settings'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.toggle('border-gold', t === tab);
+                btn.classList.toggle('text-gold-dark', t === tab);
+                btn.classList.toggle('border-transparent', t !== tab);
+                btn.classList.toggle('text-charcoal-muted', t !== tab);
+            });
+        };
+        window.changeAdminPassword = function() {
+            const np = document.getElementById('new-admin-password').value.trim();
+            if (np.length < 4) return showToast("A senha deve ter pelo menos 4 caracteres.");
+            localStorage.setItem(KEYS.adminPass, np);
+            document.getElementById('new-admin-password').value = '';
+            showToast("Senha de Administrador actualizada!");
+        };
+        window.setInviteFilter = function(f) {
+            inviteFilter = f;
+            renderAdminInvitesTable();
+        };
+
+        function updateAdminStats() {
+            const used120 = invites.filter(i => !i.isHonor).length;
+            const checkedIn = invites.filter(i => i.checkedIn).length;
+            document.getElementById('capacity-counter').innerText = `${used120} / 120`;
+            document.getElementById('capacity-bar').style.width = `${Math.min(100, (used120 / 120) * 100)}%`;
+            document.getElementById('issued-count-badge').innerText = `${invites.length} Emitidos`;
+
+            document.getElementById('stat-invites').innerText = invites.length;
+            document.getElementById('stat-checkedin').innerText = checkedIn;
+            document.getElementById('stat-rsvps').innerText = rsvps.length;
+            document.getElementById('stat-capacity').innerText = `${used120}/120`;
+        }
+
+        // ============================================================
+        // 4. MESAS BÍBLICAS (120 CONVIDADOS + HONRA)
+        // ============================================================
+        function renderTables(filter = '') {
+            const q = filter.toLowerCase().trim();
+
+            const honorEl = document.getElementById('honor-tables-grid');
+            const fHonor = honorTables.filter(t => t.name.toLowerCase().includes(q) || t.label.toLowerCase().includes(q));
+            honorEl.innerHTML = fHonor.map(t => `
+                <div class="bg-charcoal text-ivory border border-gold rounded-2xl p-4 text-center shadow-sm">
+                    <i class="fa-solid ${t.icon} text-gold-light mb-2 text-lg"></i>
+                    <h4 class="font-display text-base font-semibold">${esc(t.name)}</h4>
+                    <p class="text-[10px] uppercase tracking-wider mt-1 text-gold-light">${esc(t.label)}</p>
+                </div>
+            `).join('');
+
+            const grid = document.getElementById('tables-grid');
+            const fGuest = guestTables.filter(t => t.name.toLowerCase().includes(q) || t.num.toLowerCase().includes(q));
+            if (!fGuest.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-charcoal-muted italic text-sm">Nenhuma mesa encontrada para "${esc(filter)}".</div>`;
+                return;
+            }
+            grid.innerHTML = fGuest.map(t => {
+                const count = invites.filter(i => i.tableId === t.id).length;
+                const full = count >= t.capacity;
+                return `
+                    <div class="bg-white border ${full ? 'border-red-300' : 'border-gold/25'} rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-all">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gold-dark">${t.num}</span>
+                        <h4 class="font-display text-base font-semibold text-charcoal mt-0.5">${t.name}</h4>
+                        <div class="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${full ? 'bg-red-50 text-red-700' : 'bg-champagne text-charcoal-soft'}">
+                            ${count} / ${t.capacity} lugares
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        document.getElementById('table-search').addEventListener('input', (e) => renderTables(e.target.value));
+
+        function populateTableSelect() {
+            const sel = document.getElementById('qr-table-select');
+            const honorOpts = honorTables.map(t => `<option value="H:${t.id}">${t.name} — ${t.label} (Honra)</option>`).join('');
+            const guestOpts = guestTables.map(t => `<option value="G:${t.id}">${t.num}: ${t.name} (8 lugares)</option>`).join('');
+            sel.innerHTML = `<optgroup label="15 Mesas de Convidados (120 Lugares)">${guestOpts}</optgroup><optgroup label="Mesas de Honra (Fora dos 120)">${honorOpts}</optgroup>`;
+        }
+
+        // ============================================================
+        // 5. GERADOR DE CONVITES DIGITAIS COM QR CODE ANTIFALSIFICAÇÃO
+        // ============================================================
+        function generateToken() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = 'FC27-';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        window.issueOfficialInvite = function() {
+            if (!isAdminLoggedIn()) return openLoginModal();
+            const name = document.getElementById('qr-guest-name').value.trim();
+            const phone = document.getElementById('qr-guest-phone').value.trim();
+            const rawTable = document.getElementById('qr-table-select').value;
+            if (!name) return showToast("Por favor, insira o nome do convidado.");
+
+            const [kind, tableId] = rawTable.split(':');
+            const isHonor = kind === 'H';
+            const tableObj = isHonor ? honorTables.find(t => t.id === tableId) : guestTables.find(t => t.id === tableId);
+
+            if (!isHonor) {
+                const tableUsed = invites.filter(i => i.tableId === tableId).length;
+                if (tableUsed >= 8) return showToast(`${tableObj.num} (${tableObj.name}) já atingiu os 8 lugares!`);
+                const totalUsed = invites.filter(i => !i.isHonor).length;
+                if (totalUsed >= 120) return showToast("Limite de 120 convidados atingido!");
+            }
+
+            const token = generateToken();
+            const invite = {
+                token,
+                name,
+                phone,
+                tableId,
+                tableLabel: isHonor ? `${tableObj.name} (${tableObj.label})` : `${tableObj.num} - ${tableObj.name}`,
+                isHonor,
+                createdAt: new Date().toISOString(),
+                checkedIn: false,
+                checkedInAt: null
+            };
+            invites.unshift(invite);
+            saveJSON(KEYS.invites, invites);
+
+            displayInviteCard(invite);
+            renderTables(document.getElementById('table-search').value);
+            updateAdminStats();
+            document.getElementById('qr-guest-name').value = '';
+            document.getElementById('qr-guest-phone').value = '';
+            showToast(`Convite oficial ${token} emitido com sucesso!`);
+        };
+
+        function displayInviteCard(inv) {
+            document.getElementById('card-guest-label').innerText = inv.name;
+            document.getElementById('card-table-label').innerText = `Mesa: ${inv.tableLabel}`;
+            document.getElementById('card-token-label').innerText = inv.token;
+
+            const container = document.getElementById('guest-qrcode');
+            container.innerHTML = '';
+            new QRCode(container, {
+                text: inv.token,
+                width: 160,
+                height: 160,
+                colorDark: '#1F1F1F',
+                colorLight: '#FFFFFF'
+            });
+
+            const waMsg = encodeURIComponent(
+                `💍 *CONVITE OFICIAL DE CASAMENTO*\n` +
+                `Fernando Cahete & Conceição Guilherme\n` +
+                `📅 28, 29 & 31 de Outubro de 2027 • Ondjiva\n\n` +
+                `Olá *${inv.name}*,\n` +
+                `🪑 *Mesa atribuída:* ${inv.tableLabel}\n` +
+                `🔐 *Código do Convite:* ${inv.token}\n\n` +
+                `Por favor, apresente este código na entrada do salão (21h00).`
+            );
+            const waPhone = inv.phone ? inv.phone.replace(/\D/g, '') : '';
+            document.getElementById('share-invite-wa').href = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+        }
+
+        function renderAdminInvitesTable() {
+            const tbody = document.getElementById('admin-invites-body');
+            let list = invites;
+            if (inviteFilter === 'in') list = invites.filter(i => i.checkedIn);
+            if (inviteFilter === 'pending') list = invites.filter(i => !i.checkedIn);
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-charcoal-muted italic">Nenhum convite encontrado.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(i => `
+                <tr class="hover:bg-champagne/40">
+                    <td class="py-2.5 px-2 font-mono font-bold text-charcoal">${esc(i.token)}</td>
+                    <td class="py-2.5 px-2 font-medium">${esc(i.name)}</td>
+                    <td class="py-2.5 px-2 text-charcoal-soft">${esc(i.tableLabel)}</td>
+                    <td class="py-2.5 px-2">
+                        ${i.checkedIn
+                            ? `<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 font-semibold">No Salão (${esc(i.checkedInAt)})</span>`
+                            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Pendente</span>`}
+                    </td>
+                    <td class="py-2.5 px-2 text-right space-x-2">
+                        ${!i.checkedIn ? `<button onclick="processCheckIn('${esc(i.token)}')" class="text-green-700 hover:underline font-semibold">Registar Entrada</button>` : ''}
+                        <button onclick="deleteInvite('${esc(i.token)}')" class="text-red-600 hover:underline"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        window.deleteInvite = function(token) {
+            invites = invites.filter(i => i.token !== token);
+            saveJSON(KEYS.invites, invites);
+            renderAdminInvitesTable();
+            renderTables(document.getElementById('table-search').value);
+            updateAdminStats();
+            showToast("Convite removido.");
+        };
+
+        window.exportDataJSON = function() {
+            const data = { invites, rsvps, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'casamento_fernando_conceicao_dados.json';
+            a.click();
+            showToast("Dados exportados com sucesso!");
+        };
+
+        // ============================================================
+        // 6. LEITOR / VALIDADOR DE QR CODE (PORTARIA)
+        // ============================================================
+        let html5QrScanner = null;
+
+        window.startQrScanner = function() {
+            if (typeof Html5Qrcode === 'undefined') {
+                return showToast("Biblioteca de leitura QR indisponível.");
+            }
+            html5QrScanner = new Html5Qrcode("qr-reader");
+            html5QrScanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 220, height: 220 } },
+                (decodedText) => {
+                    processCheckIn(decodedText.trim().toUpperCase());
+                    stopQrScanner();
+                },
+                () => {}
+            ).then(() => {
+                document.getElementById('btn-start-scan').classList.add('hidden');
+                document.getElementById('btn-stop-scan').classList.remove('hidden');
+            }).catch(() => {
+                showToast("Não foi possível aceder à câmara. Use a validação manual.");
+            });
+        };
+
+        window.stopQrScanner = function() {
+            if (html5QrScanner) {
+                html5QrScanner.stop().then(() => {
+                    html5QrScanner.clear();
+                    document.getElementById('btn-start-scan').classList.remove('hidden');
+                    document.getElementById('btn-stop-scan').classList.add('hidden');
+                }).catch(() => {});
+            }
+        };
+
+        window.validateManualCode = function() {
+            const code = document.getElementById('manual-qr-code').value.trim().toUpperCase();
+            if (!code) return showToast("Digite o código do convite.");
+            processCheckIn(code);
+            document.getElementById('manual-qr-code').value = '';
+        };
+
+        window.processCheckIn = function(code) {
+            const box = document.getElementById('checkin-result');
+            box.classList.remove('hidden', 'bg-green-50', 'border-green-300', 'text-green-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900', 'bg-red-50', 'border-red-300', 'text-red-900');
+
+            const inv = invites.find(i => i.token.toUpperCase() === code.toUpperCase());
+            if (!inv) {
+                box.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+                box.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Convite Não Reconhecido!</div><p class="text-xs">O código <span class="font-mono font-bold">${esc(code)}</span> não foi emitido pelo Administrador (possível falsificação).</p>`;
+                return;
+            }
+
+            if (inv.checkedIn) {
+                box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                box.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Convite Já Utilizado!</div><p class="text-xs"><strong>${esc(inv.name)}</strong> (${esc(inv.tableLabel)}) já registou entrada às <strong>${esc(inv.checkedInAt)}</strong>.</p>`;
+                return;
+            }
+
+            const nowTime = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+            inv.checkedIn = true;
+            inv.checkedInAt = nowTime;
+            saveJSON(KEYS.invites, invites);
+            updateAdminStats();
+            renderAdminInvitesTable();
+
+            box.classList.add('bg-green-50', 'border-green-300', 'text-green-900');
+            box.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i>Entrada Confirmada — No Salão!</div><p class="text-xs">Bem-vindo(a), <strong>${esc(inv.name)}</strong>!<br>Mesa: <strong>${esc(inv.tableLabel)}</strong> • Hora: <strong>${nowTime}</strong></p>`;
+            showToast(`${inv.name} registado(a) no salão!`);
+        };
+
+        // ============================================================
+        // 7. GALERIA DE FOTOS DOS CONVIDADOS
+        // ============================================================
+        function renderGallery() {
+            const admin = isAdminLoggedIn();
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = galleryPhotos.map((p, idx) => `
+                <div class="group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-sm bg-white border border-gold/20">
+                    <img src="${p.src}" alt="${esc(p.caption)}" onclick="openLightbox('${p.src}', '${esc(p.caption)} — ${esc(p.author || 'Convidado')}')"
+                         class="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-105">
+                    ${admin ? `<button onclick="removePhoto(${idx})" title="Remover foto (Admin)" class="absolute top-2 right-2 bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow hover:bg-red-700"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-3 pointer-events-none">
+                        <p class="text-white text-xs font-serif italic truncate">${esc(p.caption)}</p>
+                        <p class="text-[10px] text-gold-light truncate">Por: ${esc(p.author || 'Convidado')}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.removePhoto = function(idx) {
+            if (!isAdminLoggedIn()) return showToast("Apenas o Administrador pode remover fotos.");
+            galleryPhotos.splice(idx, 1);
+            saveJSON(KEYS.photos, galleryPhotos);
+            renderGallery();
+            showToast("Foto removida da galeria.");
+        };
+
+        document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const author = document.getElementById('photo-author').value.trim() || 'Convidado';
+            const caption = document.getElementById('photo-caption').value.trim() || file.name.replace(/\.[^/.]+$/, '');
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                galleryPhotos.unshift({ id: 'p_' + Date.now(), src: ev.target.result, caption, author, uploaded: true });
+                saveJSON(KEYS.photos, galleryPhotos);
+                renderGallery();
+                document.getElementById('photo-caption').value = '';
+                showToast("Foto publicada na galeria!");
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        });
+
+        // ============================================================
+        // 8. CHAT DE INTERAÇÃO DOS CONVIDADOS
+        // ============================================================
+        function renderChat() {
+            const admin = isAdminLoggedIn();
+            const box = document.getElementById('chat-messages');
+            document.getElementById('chat-count').innerText = chatMessages.length;
+            box.innerHTML = chatMessages.map((m, idx) => `
+                <div class="bg-white rounded-2xl p-3.5 border border-gold/20 shadow-sm flex items-start justify-between gap-3">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl leading-none">${esc(m.emoji || '🎉')}</span>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-charcoal">${esc(m.sender)}</span>
+                                <span class="text-[10px] text-charcoal-muted">${esc(m.time)}</span>
+                            </div>
+                            <p class="text-sm text-charcoal-soft mt-0.5">${esc(m.text)}</p>
+                        </div>
+                    </div>
+                    ${admin ? `<button onclick="deleteChatMessage(${idx})" class="text-red-500 hover:text-red-700 text-xs p-1" title="Apagar mensagem"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        window.deleteChatMessage = function(idx) {
+            if (!isAdminLoggedIn()) return;
+            chatMessages.splice(idx, 1);
+            saveJSON(KEYS.chat, chatMessages);
+            renderChat();
+            showToast("Mensagem removida.");
+        };
+
+        document.getElementById('chat-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('chat-sender').value.trim();
+            const emoji = document.getElementById('chat-emoji').value;
+            const text = document.getElementById('chat-text').value.trim();
+            if (!sender || !text) return;
+            const time = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+            chatMessages.push({ id: 'c_' + Date.now(), sender, emoji, text, time });
+            saveJSON(KEYS.chat, chatMessages);
+            renderChat();
+            document.getElementById('chat-text').value = '';
+            showToast("Mensagem enviada ao chat!");
+        });
+
+        // ============================================================
+        // 9. RSVP (CONFIRMAÇÃO DE PRESENÇA)
+        // ============================================================
+        function renderAdminRsvpTable() {
+            const tbody = document.getElementById('admin-rsvp-body');
+            if (!rsvps.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-charcoal-muted italic">Ainda não há confirmações registadas.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = rsvps.map(i => `
+                <tr class="hover:bg-champagne/40">
+                    <td class="py-2.5 px-2 font-medium">${esc(i.name)}</td>
+                    <td class="py-2.5 px-2 text-charcoal-muted">${esc(i.phone)}</td>
+                    <td class="py-2.5 px-2 text-center font-semibold">${esc(i.count)}</td>
+                    <td class="py-2.5 px-2">${esc((i.events || []).join(', '))}</td>
+                    <td class="py-2.5 px-2 italic text-charcoal-soft">${esc(i.message || '—')}</td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const phone = document.getElementById('rsvp-phone').value.trim();
+            const count = parseInt(document.getElementById('rsvp-count').value, 10);
+            const message = document.getElementById('rsvp-message').value.trim();
+            const events = Array.from(document.querySelectorAll('input[name="events"]:checked')).map(cb => cb.value);
+
+            rsvps.unshift({ name, phone, count, message, events, createdAt: Date.now() });
+            saveJSON(KEYS.rsvps, rsvps);
+            updateAdminStats();
+
+            const waText = encodeURIComponent(`Olá Fernando Cahete & Conceição Guilherme! Confirmo a minha presença.\nNome: ${name}\nPessoas: ${count}\nEventos: ${events.join(', ')}${message ? '\nMensagem: ' + message : ''}`);
+            document.getElementById('success-whatsapp-link').href = `https://wa.me/244923882345?text=${waText}`;
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('rsvp-success').classList.remove('hidden');
+            showToast("Confirmação registada com sucesso!");
+        });
+
+        window.resetRsvpForm = function() {
+            document.getElementById('rsvp-form').reset();
+            document.getElementById('rsvp-form').classList.remove('hidden');
+            document.getElementById('rsvp-success').classList.add('hidden');
+        };
+
+        // ============================================================
+        // 10. CONTAGEM REGRESSIVA, NAVEGAÇÃO E MÚSICA
+        // ============================================================
+        const targetDate = new Date("2027-10-31T09:00:00+01:00").getTime();
+        function updateCountdown() {
+            const diff = targetDate - Date.now();
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = `<div class="col-span-4 font-display text-2xl text-gold-light">O Grande Dia Chegou!</div>`;
+                return;
+            }
+            document.getElementById('days').innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('hours').innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo');
+        const navLinks = document.getElementById('nav-links');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-ivory/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.remove('py-4');
+                navLogo.classList.replace('text-white', 'text-charcoal');
+                navLinks.classList.replace('text-white', 'text-charcoal');
+                mobileBtn.classList.replace('text-white', 'text-charcoal');
+            } else {
+                navbar.classList.remove('bg-ivory/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.add('py-4');
+                navLogo.classList.replace('text-charcoal', 'text-white');
+                navLinks.classList.replace('text-charcoal', 'text-white');
+                mobileBtn.classList.replace('text-charcoal', 'text-white');
+            }
+        });
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // IntersectionObserver para animações .reveal fiáveis
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Música Ambiente (Web Audio API + Upload MP3)
+        let audioCtx = null, synthInterval = null, isPlaying = false, usingCustomAudio = false;
+        const customAudio = document.getElementById('custom-audio-element');
+        const chords = {
+            piano: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
+            marcha: [[293.66, 369.99, 440.00], [392.00, 493.88, 587.33], [220.00, 277.18, 329.63], [293.66, 369.99, 440.00]]
+        };
+        let chordStep = 0;
+
+        function playSynthChord() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const track = document.getElementById('track-selector').value;
+            const freqs = chords[track][chordStep % chords[track].length];
+            chordStep++;
+            freqs.forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = track === 'piano' ? 'sine' : 'triangle';
+                osc.frequency.value = f;
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.3 + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 2.5);
+            });
+        }
+
+        window.toggleMusic = function() {
+            const icon = document.getElementById('music-play-icon');
+            if (isPlaying) {
+                if (usingCustomAudio) customAudio.pause();
+                clearInterval(synthInterval);
+                isPlaying = false;
+                icon.className = "fa-solid fa-play text-xs ml-0.5";
+            } else {
+                if (usingCustomAudio) customAudio.play();
+                else {
+                    playSynthChord();
+                    synthInterval = setInterval(playSynthChord, 2600);
+                }
+                isPlaying = true;
+                icon.className = "fa-solid fa-pause text-xs";
+            }
+        };
+
+        window.changeTrack = function() {
+            usingCustomAudio = false;
+            customAudio.pause();
+            const sel = document.getElementById('track-selector');
+            document.getElementById('music-title').innerText = sel.options[sel.selectedIndex].text + " (Ambiente)";
+            if (isPlaying) {
+                clearInterval(synthInterval);
+                playSynthChord();
+                synthInterval = setInterval(playSynthChord, 2600);
+            }
+        };
+
+        document.getElementById('audio-upload-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            clearInterval(synthInterval);
+            customAudio.src = URL.createObjectURL(file);
+            usingCustomAudio = true;
+            document.getElementById('music-title').innerText = file.name.replace(/\.[^/.]+$/, "");
+            customAudio.play();
+            isPlaying = true;
+            document.getElementById('music-play-icon').className = "fa-solid fa-pause text-xs";
+            showToast("Música carregada e a reproduzir!");
+        });
+
+        // Inicialização
+        populateTableSelect();
+        renderTables();
+        applyAdminUI();
+    </script>
+</body>
+</html>
